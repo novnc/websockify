@@ -780,8 +780,6 @@ class LibProxyServer(ThreadingMixIn, HTTPServer):
         self.auth_plugin = kwargs.pop('auth_plugin', None)
         self.heartbeat = kwargs.pop('heartbeat', None)
 
-        self.token_plugin = None
-        self.auth_plugin = None
         self.daemon = False
 
         # Server configuration
