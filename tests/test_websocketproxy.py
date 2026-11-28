@@ -127,3 +127,21 @@ class ProxyRequestHandlerTestCase(unittest.TestCase):
 
         self.handler.server.target_host = "someotherhost"
         self.handler.auth_connection()
+
+
+class LibProxyServerTestCase(unittest.TestCase):
+    def test_preserves_token_and_auth_plugins(self):
+        token_plugin = token_plugins.BasePlugin("token_src")
+        auth_plugin = auth_plugins.BasePlugin("auth_src")
+
+        server = websocketproxy.LibProxyServer(
+            listen_host="127.0.0.1",
+            listen_port=0,
+            token_plugin=token_plugin,
+            auth_plugin=auth_plugin,
+        )
+        try:
+            self.assertIs(server.token_plugin, token_plugin)
+            self.assertIs(server.auth_plugin, auth_plugin)
+        finally:
+            server.server_close()
